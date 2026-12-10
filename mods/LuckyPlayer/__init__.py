@@ -539,6 +539,9 @@ def _es_jefe(pawn: UObject) -> bool:
     return ".unique." in ruta or ".uniques." in ruta or _en_lista_de_jefes(pawn)  # TPS usa "Uniques"
 
 
+JEFE_FINAL = ("ophaboss", "sentinel")
+
+
 def _muerte(pawn: UObject) -> None:
     clave = pawn._path_name()
     if clave in _jefes_hechos:
@@ -561,6 +564,13 @@ def _muerte(pawn: UObject) -> None:
         log(f"Jefe {clave} ({_balance(pawn)}): sin botín único propio, uso una legendaria al azar", consola=True)
         arma = _naranja_de(BOLSA_ARMAS, pawn, nivel)
         botin = [arma] if arma is not None else []
+    # Jefe final (Opha / Sentinel): siempre al menos un arma legendaria además de su botín.
+    bal = _balance(pawn).lower()
+    if any(k in bal for k in JEFE_FINAL) and not any(it.Class.Name == "WillowWeapon" for it in botin):
+        arma = _naranja_de(BOLSA_ARMAS, pawn, nivel)
+        if arma is not None:
+            botin.insert(0, arma)
+            log(f"Jefe final {clave}: arma legendaria asegurada", consola=True)
     # Siempre junto al jugador: donde muere el jefe puede quedar tapado o caer por un borde.
     lugar = _pawn_jugador() or pawn
     for i, it in enumerate(botin):
@@ -1116,7 +1126,7 @@ try:
         REGISTRO.write_text("", encoding="utf-8")
 except Exception:
     pass
-log("=== Lucky Player TPS cargado 1.0.0")
+log("=== Lucky Player TPS cargado 1.0.1")
 build_mod(options=[op_idioma, op_on_jefes, op_on_extra, op_on_cofres, op_on_mochila, op_on_vel, op_vel, op_on_salto, op_salto, op_on_xp, op_xp,
                    op_on_xp_general, op_xp_general, op_on_llaves, op_llaves, op_boton_llaves,
                    op_boton_destrabar], on_disable=_al_desactivar)

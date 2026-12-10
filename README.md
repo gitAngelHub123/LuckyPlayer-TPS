@@ -40,6 +40,9 @@ WINEDLLOVERRIDES="ddraw=n,b" %command% -nostartupmovies
 - Uninstall: delete `LuckyPlayer.sdkmod`. The mod does not modify your save by itself, but anything you picked up stays in it.
 
 ### Changelog
+**1.0.1**
+- The final boss now always drops at least one legendary weapon, on top of its own legendary loot (before, it could drop only a grenade, shield, class mod and relic).
+
 **1.0.0**
 - First release for The Pre-Sequel, based on Lucky Player 1.2.2 for Borderlands 2.
 
@@ -81,6 +84,9 @@ WINEDLLOVERRIDES="ddraw=n,b" %command% -nostartupmovies
 - Desinstalar: borra `LuckyPlayer.sdkmod`. El mod no modifica tu partida por sí mismo, pero lo que recojas se queda en ella.
 
 ### Cambios
+**1.0.1**
+- El jefe final ahora suelta siempre al menos un arma legendaria, además de su propio botín legendario (antes podía soltar solo granada, escudo, class mod y reliquia).
+
 **1.0.0**
 - Primera versión para The Pre-Sequel, basada en Lucky Player 1.2.2 de Borderlands 2.
 
