@@ -481,7 +481,7 @@ def _soltar(item: UObject, lugar: UObject, alto: float = 40, hacia_jugador: floa
 # ---------------------------------------------------------------- jefes
 JEFES = (  # Borderlands: The Pre-Sequel (fragmentos; se confirman con el registro de pruebas)
          "deadlift", "bosun", "redbelly", "red_belly", "kraggon", "badasskraggon", "constructor", "rampant",
-         "felicity", "zarpedon", "sentinel", "iwajira", "raumkampfjet", "kampfjet", "opha", "kerblaster",
+         "felicity", "zarpedon", "sentinel", "iwajira", "raumkampfjet", "kampfjet", "ophaboss", "kerblaster",
          "flameknuckle", "flame_knuckle", "pawnbalancenel", "smasher", "lazlo", "thorson", "mccloud",
          "giantshuggurath", "shuggurath", "voltron", "fatbastard", "darksiren", "tumbaa", "dahlcommander",
          "shadowtrap", "subboss", "clappy", "claptrapvirus", "holodome", "eleanor", "jack_doppel", "hologramjack", "superbadass", "ultimatebadass",
@@ -1133,7 +1133,7 @@ try:
         REGISTRO.write_text("", encoding="utf-8")
 except Exception:
     pass
-log("=== Lucky Player TPS cargado 1.0.2")
+log("=== Lucky Player TPS cargado 1.0.3")
 build_mod(options=[op_idioma, op_on_jefes, op_on_extra, op_on_cofres, op_on_mochila, op_on_vel, op_vel, op_on_salto, op_salto, op_on_xp, op_xp,
                    op_on_xp_general, op_xp_general, op_on_llaves, op_llaves, op_boton_llaves,
                    op_boton_destrabar], on_disable=_al_desactivar)
