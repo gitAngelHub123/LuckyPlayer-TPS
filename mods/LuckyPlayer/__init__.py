@@ -487,7 +487,9 @@ JEFES = (  # Borderlands: The Pre-Sequel (fragmentos; se confirman con el regist
          "shadowtrap", "subboss", "clappy", "claptrapvirus", "holodome", "eleanor", "jack_doppel", "hologramjack", "superbadass", "ultimatebadass",
          # (2026-12-09) hallados con la auditoría de los 59 mapas
          "bruce", "torkdredger", "dahljetfighter", "eghood", "clapl3k", "minidestroyer",
-         "rockzilla", "lavazilla", "frostzilla", "elementalspitterbadass")
+         "rockzilla", "lavazilla", "frostzilla", "elementalspitterbadass",
+         # (2026-12-10) jefe final: la Sentinel (fase 1) y la Sentinel Empírea (fase 2), y sus versiones raid
+         "finalbosscork", "raidbosscork", "fbcbig")
 
 
 def _balance(pawn: UObject) -> str:
@@ -517,9 +519,14 @@ EXCLUIR = ("chubby", "lootmidget", "jimmy", "matchstick", "tentacle", "sorcererb
            "kraggonspawnproxy")  # TPS: esbirros de Bosun; Kraggon_SpawnProxy = kraggons comunes
 
 
+FINAL_ESBIRROS = ("fbcbigface", "fbcbigraidface", "fbcbigblackhole", "fbcbigguardian", "fbcbigseraguardian")
+
+
 def _excluido(pawn: UObject) -> bool:
     plano = _balance(pawn).lower().replace("_", "").replace("-", "")
     if "tentacle" in plano:  # tentáculos de Terramorphous (PawnBalance_TentacleRaid*): no son jefes
+        return True
+    if any(x in plano for x in FINAL_ESBIRROS):  # caras, agujero negro y guardianes del jefe final (también en raid)
         return True
     if "raid" in plano:  # jefes de raid (Terramorphous = PawnBalance_ThresherRaid): nunca excluidos
         return False
@@ -539,7 +546,7 @@ def _es_jefe(pawn: UObject) -> bool:
     return ".unique." in ruta or ".uniques." in ruta or _en_lista_de_jefes(pawn)  # TPS usa "Uniques"
 
 
-JEFE_FINAL = ("ophaboss", "sentinel")
+JEFE_FINAL = ("finalbosscork", "raidbosscork", "fbcbig", "sentinel")
 
 
 def _muerte(pawn: UObject) -> None:
@@ -841,7 +848,7 @@ def on_died_generico(obj: UObject, _a: WrappedStruct, _r: Any, _f: BoundFunction
         log(f"ERROR jefe (genérico): {e!r}")
 
 
-GUION = ("sentinel",)
+GUION = ("sentinel", "finalbosscork", "raidbosscork", "fbcbig")
 
 
 def _vida(p: UObject) -> float | None:
@@ -1126,7 +1133,7 @@ try:
         REGISTRO.write_text("", encoding="utf-8")
 except Exception:
     pass
-log("=== Lucky Player TPS cargado 1.0.1")
+log("=== Lucky Player TPS cargado 1.0.2")
 build_mod(options=[op_idioma, op_on_jefes, op_on_extra, op_on_cofres, op_on_mochila, op_on_vel, op_vel, op_on_salto, op_salto, op_on_xp, op_xp,
                    op_on_xp_general, op_xp_general, op_on_llaves, op_llaves, op_boton_llaves,
                    op_boton_destrabar], on_disable=_al_desactivar)
