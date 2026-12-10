@@ -1,0 +1,10 @@
+[project]
+name = "LuckyPlayer"
+version = "1.0.0"
+description = "Every boss drops all its own legendary loot, chests give a legendary, +200 backpack slots, plus speed, jump, XP multipliers and golden keys. Every feature can be turned off."
+authors = [{ name = "Angel" }]
+license = "MIT"
+
+[tool.sdkmod]
+name = "Lucky Player"
+supported_games = ["TPS"]

@@ -1,0 +1,5 @@
+registro.txt
+__pycache__/
+auditoria/
+editor/dist/
+release/
