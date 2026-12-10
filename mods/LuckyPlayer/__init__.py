@@ -1133,7 +1133,7 @@ try:
         REGISTRO.write_text("", encoding="utf-8")
 except Exception:
     pass
-log("=== Lucky Player TPS cargado 1.0.3")
+log("=== Lucky Player TPS cargado 1.0.0")
 build_mod(options=[op_idioma, op_on_jefes, op_on_extra, op_on_cofres, op_on_mochila, op_on_vel, op_vel, op_on_salto, op_salto, op_on_xp, op_xp,
                    op_on_xp_general, op_xp_general, op_on_llaves, op_llaves, op_boton_llaves,
                    op_boton_destrabar], on_disable=_al_desactivar)

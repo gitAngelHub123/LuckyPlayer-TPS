@@ -40,15 +40,6 @@ WINEDLLOVERRIDES="ddraw=n,b" %command% -nostartupmovies
 - Uninstall: delete `LuckyPlayer.sdkmod`. The mod does not modify your save by itself, but anything you picked up stays in it.
 
 ### Changelog
-**1.0.3**
-- Common Opha enemies (Normal, Heavy, Badass) no longer count as bosses; only the Opha boss drops legendary loot.
-
-**1.0.2**
-- Fixed: the real final boss (the Sentinel and the Empyrean Sentinel, also their raid versions) was not detected, so it dropped no extra loot. Now both phases drop their legendary loot and always at least one legendary weapon. Its faces, black hole and summoned Guardians don't count as bosses.
-
-**1.0.1**
-- The boss before the final one (Opha) now always drops at least one legendary weapon, on top of its own legendary loot (before, it could drop only a grenade, shield, class mod and relic).
-
 **1.0.0**
 - First release for The Pre-Sequel, based on Lucky Player 1.2.2 for Borderlands 2.
 
@@ -90,15 +81,6 @@ WINEDLLOVERRIDES="ddraw=n,b" %command% -nostartupmovies
 - Desinstalar: borra `LuckyPlayer.sdkmod`. El mod no modifica tu partida por sí mismo, pero lo que recojas se queda en ella.
 
 ### Cambios
-**1.0.3**
-- Los Opha comunes (Normal, Heavy, Badass) ya no cuentan como jefes; solo el jefe Opha suelta botín legendario.
-
-**1.0.2**
-- Arreglado: el jefe final de verdad (la Sentinel y la Sentinel Empírea, también sus versiones raid) no se detectaba, así que no soltaba botín extra. Ahora sus dos fases sueltan su botín legendario y siempre al menos un arma legendaria. Sus caras, el agujero negro y los Guardianes que invoca no cuentan como jefes.
-
-**1.0.1**
-- El jefe anterior al final (Opha) ahora suelta siempre al menos un arma legendaria, además de su propio botín legendario (antes podía soltar solo granada, escudo, class mod y reliquia).
-
 **1.0.0**
 - Primera versión para The Pre-Sequel, basada en Lucky Player 1.2.2 de Borderlands 2.
 
